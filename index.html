@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>島嶼漫遊 Taiwan Travel｜台灣特色景點與行程規劃</title>
+<meta name="description" content="探索台灣北、中、南、東與離島特色景點，用行程規劃器自由排天數、算時間與預算，並分享行程連結給旅伴線上查看。">
+<meta property="og:title" content="島嶼漫遊｜台灣特色景點與行程規劃">
+<meta property="og:description" content="14 個真實景點照片、交叉分析儀表板、自由排程與分享連結，一站規劃你的台灣之旅。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Taiwan_2009_HuaLien_Taroko_Gorge_Biking_PB160057.jpg/1280px-Taiwan_2009_HuaLien_Taroko_Gorge_Biking_PB160057.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top">🧭 島嶼漫遊 <span>Taiwan Travel</span></a>
+  <nav aria-label="主選單">
+    <a href="#routes">精選路線</a><a href="#spots">景點探索</a><a href="#dashboard">數據儀表板</a><a href="#planner">行程規劃</a><a href="admin.html">後台管理</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Taiwan_2009_HuaLien_Taroko_Gorge_Biking_PB160057.jpg/1280px-Taiwan_2009_HuaLien_Taroko_Gorge_Biking_PB160057.jpg" alt="花蓮太魯閣峽谷與立霧溪真實照片">
+    <div class="hero-copy">
+      <p class="eyebrow">TAIWAN · 北中南東與離島</p>
+      <h1>一座島，<br>玩出四季與山海</h1>
+      <p>從台北101的夜景、九份的燈籠山城，到太魯閣峽谷與澎湖海風——挑選你喜歡的景點，排成專屬行程，再用一個連結分享給旅伴。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#planner">開始規劃行程</a>
+        <a class="btn ghost" href="#spots">探索 14 個景點</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>14</strong> 精選景點</li><li><strong>5</strong> 大區域</li><li><strong>6</strong> 種玩法分類</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-label="特色賣點">
+    <div class="features">
+      <article><h2>📸 真實照片</h2><p>景點照片皆來自 Wikimedia Commons 可再利用授權的真實攝影，來源與授權完整標示。</p></article>
+      <article><h2>🗓️ 自由排程</h2><p>依天數加入景點、上下排序，自動計算總時間與預估花費，自動保存在瀏覽器。</p></article>
+      <article><h2>🔗 分享連結</h2><p>行程編碼進網址，旅伴開啟連結即可在線上查看完整行程，不必下載檔案。</p></article>
+      <article><h2>📊 數據儀表板</h2><p>區域×分類交叉分析、平均花費與季節分布，篩選即時連動，幫你做旅遊決策。</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="routes">
+    <h2 class="section-title">精選路線</h2>
+    <p class="section-sub">一鍵把整條路線加入規劃器，再依你的步調微調。</p>
+    <div class="routes" id="routesGrid"></div>
+  </section>
+
+  <section class="section" id="spots">
+    <h2 class="section-title">景點探索</h2>
+    <p class="section-sub">搜尋與篩選會同時連動下方儀表板。花費為每人估算（門票＋在地交通餐飲概估），請以現場公告為準。</p>
+    <form class="filters" id="filters" role="search">
+      <div><label for="q">搜尋景點</label><input id="q" type="search" placeholder="例如：日月潭、燈塔、老街"></div>
+      <div><label for="regionSel">區域</label><select id="regionSel"><option value="">全部區域</option></select></div>
+      <div><label for="catSel">分類</label><select id="catSel"><option value="">全部分類</option></select></div>
+      <div><label for="sortSel">排序</label><select id="sortSel">
+        <option value="default">推薦排序</option><option value="costAsc">花費低到高</option>
+        <option value="costDesc">花費高到低</option><option value="hoursAsc">停留時間短到長</option>
+      </select></div>
+    </form>
+    <p id="resultCount" aria-live="polite"></p>
+    <div class="cards" id="spotGrid"></div>
+    <p id="noResult" class="empty" hidden>沒有符合條件的景點，請放寬篩選條件。</p>
+  </section>
+
+  <section class="section" id="dashboard">
+    <h2 class="section-title">📊 景點數據儀表板</h2>
+    <p class="section-sub">依目前篩選條件即時計算，交叉分析區域、分類、花費、時間與季節。</p>
+    <div class="stat-grid" id="dashStats"></div>
+    <div class="dash-grid">
+      <article class="panel"><h3>各地區景點數與平均花費</h3><div id="regionChart"></div></article>
+      <article class="panel"><h3>分類平均停留時間</h3><div id="catChart"></div></article>
+      <article class="panel"><h3>最佳季節分布</h3><div id="seasonChart"></div></article>
+      <article class="panel wide"><h3>區域 × 分類交叉表（景點數）</h3><div class="table-wrap" id="crossTable"></div></article>
+    </div>
+  </section>
+
+  <section class="section planner" id="planner">
+    <h2 class="section-title">🗓️ 我的行程規劃器</h2>
+    <div id="shareBanner" class="share-banner" hidden>
+      <p>👀 你正在查看別人分享的行程（唯讀）。喜歡的話，一鍵複製成自己的行程再編輯。</p>
+      <button class="btn primary" id="copySharedBtn" type="button">複製為我的行程</button>
+      <button class="btn" id="exitShareBtn" type="button">離開檢視</button>
+    </div>
+    <div class="planner-tools">
+      <div><label for="tripTitle">行程名稱</label><input id="tripTitle" value="我的台灣之旅"></div>
+      <button class="btn" id="addDayBtn" type="button">＋ 增加一天</button>
+      <button class="btn" id="removeDayBtn" type="button">－ 減少一天</button>
+      <button class="btn" id="clearBtn" type="button">清空行程</button>
+      <button class="btn" id="copyTextBtn" type="button">複製行程文字</button>
+      <button class="btn primary" id="shareBtn" type="button">🔗 複製分享連結</button>
+      <button class="btn" id="saveRecordBtn" type="button">儲存行程紀錄</button>
+      <button class="btn" id="printBtn" type="button">列印行程</button>
+    </div>
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+    <div class="stat-grid" id="tripStats"></div>
+    <div id="days"></div>
+  </section>
+
+  <section class="section cta">
+    <h2>準備好出發了嗎？</h2>
+    <p>把喜歡的景點加入行程，分享連結給旅伴，一起在線上看同一份計畫。</p>
+    <a class="btn primary" href="#spots">挑選景點</a>
+  </section>
+</main>
+
+<footer>
+  <h2>圖片來源與授權</h2>
+  <p>本站景點照片為真實攝影，來自 Wikimedia Commons，依各圖授權使用（CC BY / CC BY-SA / CC0）。完整清單亦見 README.md。</p>
+  <ul class="credits" id="credits"></ul>
+  <p>© 島嶼漫遊 Taiwan Travel · 花費與時間為估算，出發前請確認官方公告。</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
